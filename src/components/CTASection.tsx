@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const CTASection = () => {
   return (
-    <section className="section-padding bg-primary text-primary-foreground text-center">
+    <section className="px-6 md:px-12 lg:px-20 py-14 md:py-16 bg-[linear-gradient(135deg,rgba(27,34,41,0.98)_0%,rgba(36,44,52,0.98)_100%)] text-primary-foreground text-center">
       <div className="max-w-2xl mx-auto">
         <p className="eyebrow text-primary-foreground/75 mb-4">Vrijblijvend contact</p>
         <h2 className="heading-lg mb-6">

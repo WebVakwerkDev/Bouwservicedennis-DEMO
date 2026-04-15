@@ -34,7 +34,7 @@ const Projecten = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project) => (
-              <div key={project.title} className="group overflow-hidden border border-border/70 bg-background">
+              <div key={project.title} className="group overflow-hidden premium-card">
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src={project.image}

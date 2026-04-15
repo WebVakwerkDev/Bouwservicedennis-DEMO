@@ -17,9 +17,18 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-20">
-        <Link to="/" className="flex flex-col leading-none text-foreground">
-          <span className="font-heading text-[1.05rem] font-semibold tracking-tight">Bouwservice Dennis</span>
-          <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-muted-foreground mt-2">Veghel</span>
+        <Link to="/" className="flex items-center gap-3 leading-none text-foreground">
+          <img
+            src="/favicon-bsd-32.png"
+            alt="Logo Bouwservice Dennis"
+            className="h-9 w-9 rounded-sm border border-border/70 bg-background p-1"
+            width={36}
+            height={36}
+          />
+          <span className="flex flex-col">
+            <span className="font-heading text-[1.05rem] font-semibold tracking-tight">Bouwservice Dennis</span>
+            <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-muted-foreground mt-2">Veghel</span>
+          </span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8">

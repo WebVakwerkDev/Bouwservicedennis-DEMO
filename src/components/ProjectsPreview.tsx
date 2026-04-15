@@ -11,7 +11,7 @@ const projects = [
 
 const ProjectsPreview = () => {
   return (
-    <section className="section-padding">
+    <section className="section-padding bg-[linear-gradient(180deg,rgba(255,255,255,0.55)_0%,rgba(241,238,233,0.66)_100%)]">
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="eyebrow mb-4">
@@ -22,7 +22,7 @@ const ProjectsPreview = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {projects.map((project) => (
-            <div key={project.title} className="group overflow-hidden border border-border/70 bg-background">
+            <div key={project.title} className="group overflow-hidden premium-card">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
                   src={project.image}

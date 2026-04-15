@@ -49,7 +49,7 @@ const Diensten = () => {
             {services.map((service) => (
               <div
                 key={service.title}
-                className="bg-background border border-border/70 p-10"
+                className="premium-card p-10"
               >
                 <service.icon className="w-10 h-10 text-accent mb-6" strokeWidth={1.8} />
                 <h2 className="heading-md text-foreground mb-4">{service.title}</h2>

@@ -3,8 +3,8 @@ import { Phone, Mail, MapPin } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-14">
+    <footer className="bg-[linear-gradient(180deg,rgba(26,33,40,0.98)_0%,rgba(23,29,35,0.98)_100%)] text-primary-foreground border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-10 md:py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div>
             <h3 className="font-heading text-xl font-semibold mb-4 tracking-tight">
@@ -61,7 +61,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-primary-foreground/10 mt-12 pt-8 text-center">
+        <div className="border-t border-primary-foreground/10 mt-10 pt-6 text-center">
           <p className="text-primary-foreground/50 text-sm">
             © {new Date().getFullYear()} Bouwservice Dennis. Alle rechten voorbehouden.
           </p>

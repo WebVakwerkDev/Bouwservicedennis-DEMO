@@ -26,7 +26,7 @@ const services = [
 
 const ServicesPreview = () => {
   return (
-    <section className="section-padding bg-secondary/70">
+    <section className="section-padding bg-secondary/65 subtle-grid">
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="eyebrow mb-4">
@@ -39,7 +39,7 @@ const ServicesPreview = () => {
           {services.map((service) => (
             <div
               key={service.title}
-              className="bg-background border border-border/70 p-8"
+              className="premium-card p-8"
             >
               <service.icon className="w-8 h-8 text-accent mb-6" strokeWidth={1.8} />
               <h3 className="heading-md text-foreground mb-3">{service.title}</h3>
