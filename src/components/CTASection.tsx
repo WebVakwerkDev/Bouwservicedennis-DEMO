@@ -4,15 +4,16 @@ const CTASection = () => {
   return (
     <section className="section-padding bg-primary text-primary-foreground text-center">
       <div className="max-w-2xl mx-auto">
+        <p className="eyebrow text-primary-foreground/75 mb-4">Vrijblijvend contact</p>
         <h2 className="heading-lg mb-6">
-          Heeft u een bouwvraag?
+          Bespreek uw project met Bouwservice Dennis
         </h2>
-        <p className="body-lg text-primary-foreground/70 mb-10">
-          Neem vrijblijvend contact met ons op. We bespreken graag de mogelijkheden voor uw project.
+        <p className="body-lg text-primary-foreground/75 mb-10">
+          Van eerste idee tot uitvoering: wij denken praktisch mee en geven helder advies.
         </p>
         <Link
           to="/contact"
-          className="inline-flex items-center justify-center px-8 py-4 bg-accent text-accent-foreground font-body font-medium text-sm tracking-wide hover:opacity-90 transition-opacity"
+          className="inline-flex items-center justify-center px-8 h-12 bg-accent text-accent-foreground text-xs font-semibold tracking-[0.14em] uppercase hover:opacity-90 transition-opacity"
         >
           Contact opnemen
         </Link>

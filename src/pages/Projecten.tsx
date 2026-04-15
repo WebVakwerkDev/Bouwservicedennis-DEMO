@@ -21,20 +21,20 @@ const Projecten = () => {
       <section className="section-padding">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-2xl mb-16">
-            <p className="text-muted-foreground text-sm font-body font-medium tracking-widest uppercase mb-4">
+            <p className="eyebrow mb-4">
               Projecten
             </p>
             <h1 className="heading-xl text-foreground mb-6">
-              Ons werk spreekt voor zich
+              Gerealiseerde bouwprojecten
             </h1>
             <p className="body-lg text-muted-foreground">
-              Een selectie van onze gerealiseerde projecten. Van kleine renovaties tot complete verbouwingen.
+              Een helder overzicht van recent werk in verbouwing, renovatie, onderhoud en timmerwerk.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project) => (
-              <div key={project.title} className="group overflow-hidden">
+              <div key={project.title} className="group overflow-hidden border border-border/70 bg-background">
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src={project.image}
@@ -45,8 +45,8 @@ const Projecten = () => {
                     height={600}
                   />
                 </div>
-                <div className="pt-4 pb-6">
-                  <p className="text-xs font-body font-medium tracking-widest uppercase text-muted-foreground mb-1">
+                <div className="pt-4 px-5 pb-5">
+                  <p className="text-xs font-semibold tracking-[0.16em] uppercase text-muted-foreground mb-2">
                     {project.category}
                   </p>
                   <h3 className="heading-md text-foreground">{project.title}</h3>

@@ -4,14 +4,14 @@ import { Phone, Mail, MapPin } from "lucide-react";
 const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-16">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div>
-            <h3 className="font-heading text-xl font-semibold mb-4">
-              BOUWSERVICE DENNIS
+            <h3 className="font-heading text-xl font-semibold mb-4 tracking-tight">
+              Bouwservice Dennis
             </h3>
             <p className="text-primary-foreground/70 body-md max-w-xs">
-              Vakmanschap en betrouwbaarheid in elk bouwproject. Gevestigd in Veghel.
+              Professioneel bouwbedrijf in Veghel voor verbouwing, renovatie, onderhoud en timmerwerk.
             </p>
           </div>
 

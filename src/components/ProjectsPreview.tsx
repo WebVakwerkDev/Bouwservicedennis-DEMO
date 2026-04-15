@@ -13,16 +13,16 @@ const ProjectsPreview = () => {
   return (
     <section className="section-padding">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-muted-foreground text-sm font-body font-medium tracking-widest uppercase mb-4">
-            Recent werk
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <p className="eyebrow mb-4">
+            Projecten
           </p>
-          <h2 className="heading-lg text-foreground">Gerealiseerde projecten</h2>
+          <h2 className="heading-lg text-foreground">Een greep uit ons recente werk</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {projects.map((project) => (
-            <div key={project.title} className="group overflow-hidden">
+            <div key={project.title} className="group overflow-hidden border border-border/70 bg-background">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
                   src={project.image}
@@ -33,8 +33,8 @@ const ProjectsPreview = () => {
                   height={600}
                 />
               </div>
-              <div className="pt-4">
-                <p className="text-xs font-body font-medium tracking-widest uppercase text-muted-foreground mb-1">
+              <div className="pt-4 px-5 pb-5">
+                <p className="text-xs font-semibold tracking-[0.16em] uppercase text-muted-foreground mb-2">
                   {project.category}
                 </p>
                 <h3 className="heading-md text-foreground">{project.title}</h3>
@@ -46,7 +46,7 @@ const ProjectsPreview = () => {
         <div className="text-center mt-12">
           <Link
             to="/projecten"
-            className="inline-flex items-center text-sm font-body font-medium text-foreground tracking-wide hover:text-accent transition-colors"
+            className="inline-flex items-center text-sm font-semibold text-foreground tracking-wide hover:text-accent transition-colors"
           >
             Alle projecten bekijken →
           </Link>

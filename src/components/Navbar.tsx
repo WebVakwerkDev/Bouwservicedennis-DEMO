@@ -15,19 +15,19 @@ const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-20">
-        <Link to="/" className="font-heading text-xl font-semibold tracking-tight text-foreground">
-          BOUWSERVICE DENNIS
+        <Link to="/" className="flex flex-col leading-none text-foreground">
+          <span className="font-heading text-[1.05rem] font-semibold tracking-tight">Bouwservice Dennis</span>
+          <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-muted-foreground mt-2">Veghel</span>
         </Link>
 
-        {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-8">
           {navItems.map((item) => (
             <Link
               key={item.path}
               to={item.path}
-              className={`text-sm font-medium tracking-wide transition-colors hover:text-foreground ${
+              className={`text-sm font-semibold tracking-wide transition-colors hover:text-foreground ${
                 location.pathname === item.path
                   ? "text-foreground"
                   : "text-muted-foreground"
@@ -36,9 +36,15 @@ const Navbar = () => {
               {item.label}
             </Link>
           ))}
+
+          <Link
+            to="/contact"
+            className="inline-flex items-center justify-center h-10 px-5 bg-primary text-primary-foreground text-xs font-semibold tracking-[0.12em] uppercase hover:opacity-90 transition-opacity"
+          >
+            Contact opnemen
+          </Link>
         </div>
 
-        {/* Mobile toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden text-foreground"
@@ -48,9 +54,8 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden bg-background border-b border-border">
+        <div className="md:hidden bg-background border-b border-border/80">
           <div className="px-6 py-6 flex flex-col gap-4">
             {navItems.map((item) => (
               <Link
@@ -66,6 +71,13 @@ const Navbar = () => {
                 {item.label}
               </Link>
             ))}
+            <Link
+              to="/contact"
+              onClick={() => setIsOpen(false)}
+              className="inline-flex items-center justify-center h-11 bg-primary text-primary-foreground text-xs font-semibold tracking-[0.12em] uppercase mt-2"
+            >
+              Contact opnemen
+            </Link>
           </div>
         </div>
       )}

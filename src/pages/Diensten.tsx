@@ -6,25 +6,25 @@ const services = [
     icon: Home,
     title: "Verbouwing",
     description:
-      "Wilt u uw woning of bedrijfspand verbouwen? Wij verzorgen het complete traject van ontwerp tot oplevering. Of het nu gaat om een aanbouw, een extra verdieping of het samenvoegen van ruimtes — wij denken met u mee en zorgen voor een resultaat waar u trots op kunt zijn.",
+      "Van kleine aanpassingen tot complete verbouwingen van woning of bedrijfspand, met duidelijke planning en strakke afwerking.",
   },
   {
     icon: Wrench,
     title: "Renovatie",
     description:
-      "Een verouderde badkamer, keuken of gehele woning? Wij brengen uw pand weer helemaal bij de tijd. Met oog voor detail en kwaliteit zorgen wij ervoor dat uw renovatie precies wordt zoals u voor ogen heeft. We werken netjes en geordend, ook in bewoonde situaties.",
+      "Wij vernieuwen badkamers, keukens en complete woningen met aandacht voor kwaliteit, comfort en detail.",
   },
   {
     icon: TreePine,
     title: "Onderhoud",
     description:
-      "Regelmatig onderhoud voorkomt grote kosten op termijn. Van schilderwerk tot houtrot reparaties, van dakonderhoud tot voegwerk — wij houden uw pand in optimale staat. Vraag naar onze onderhoudscontracten voor zorgeloos woongenot.",
+      "Preventief en periodiek onderhoud om uw pand veilig, netjes en in topconditie te houden.",
   },
   {
     icon: Hammer,
     title: "Timmerwerk",
     description:
-      "Op maat gemaakt timmerwerk is ons specialisme. Denk aan dakkapellen, kozijnen, trappen, inbouwkasten of een volledig houten interieur. Elk project wordt met vakmanschap en precisie uitgevoerd, altijd afgestemd op uw wensen.",
+      "Maatwerk timmerwerk voor kozijnen, afbouw en praktische oplossingen die perfect passen bij uw ruimte.",
   },
 ];
 
@@ -34,14 +34,14 @@ const Diensten = () => {
       <section className="section-padding">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-2xl mb-16">
-            <p className="text-muted-foreground text-sm font-body font-medium tracking-widest uppercase mb-4">
+            <p className="eyebrow mb-4">
               Diensten
             </p>
             <h1 className="heading-xl text-foreground mb-6">
-              Wat wij voor u kunnen betekenen
+              Helder vakwerk voor elk project
             </h1>
             <p className="body-lg text-muted-foreground">
-              Van verbouwing tot timmerwerk — wij bieden een breed scala aan bouwdiensten met persoonlijke aandacht en vakmanschap.
+              Bouwservice Dennis levert vier kernservices met duidelijke afspraken en betrouwbare uitvoering.
             </p>
           </div>
 
@@ -49,9 +49,9 @@ const Diensten = () => {
             {services.map((service) => (
               <div
                 key={service.title}
-                className="bg-secondary p-10 group"
+                className="bg-background border border-border/70 p-10"
               >
-                <service.icon className="w-10 h-10 text-accent mb-6" strokeWidth={1.5} />
+                <service.icon className="w-10 h-10 text-accent mb-6" strokeWidth={1.8} />
                 <h2 className="heading-md text-foreground mb-4">{service.title}</h2>
                 <p className="body-md text-muted-foreground">{service.description}</p>
               </div>

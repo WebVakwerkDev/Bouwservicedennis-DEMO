@@ -26,14 +26,14 @@ const Contact = () => {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
-              <p className="text-muted-foreground text-sm font-body font-medium tracking-widest uppercase mb-4">
+              <p className="eyebrow mb-4">
                 Contact
               </p>
               <h1 className="heading-xl text-foreground mb-6">
-                Neem contact op
+                Direct contact met Bouwservice Dennis
               </h1>
               <p className="body-lg text-muted-foreground mb-10">
-                Heeft u een bouwvraag of wilt u een vrijblijvende offerte? Neem gerust contact met ons op.
+                Heeft u een bouwvraag of wilt u een vrijblijvende offerte? Bel, mail of stuur een kort bericht.
               </p>
 
               <div className="space-y-6">
@@ -41,7 +41,7 @@ const Contact = () => {
                   href="tel:0611358303"
                   className="flex items-center gap-4 group"
                 >
-                  <div className="w-12 h-12 bg-secondary flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-secondary/80 border border-border/70 flex items-center justify-center flex-shrink-0">
                     <Phone className="w-5 h-5 text-foreground" />
                   </div>
                   <div>
@@ -56,7 +56,7 @@ const Contact = () => {
                   href="mailto:info@bouwservicedennis.nl"
                   className="flex items-center gap-4 group"
                 >
-                  <div className="w-12 h-12 bg-secondary flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-secondary/80 border border-border/70 flex items-center justify-center flex-shrink-0">
                     <Mail className="w-5 h-5 text-foreground" />
                   </div>
                   <div>
@@ -68,7 +68,7 @@ const Contact = () => {
                 </a>
 
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-secondary flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 bg-secondary/80 border border-border/70 flex items-center justify-center flex-shrink-0">
                     <MapPin className="w-5 h-5 text-foreground" />
                   </div>
                   <div>
@@ -79,7 +79,7 @@ const Contact = () => {
               </div>
             </div>
 
-            <div className="bg-secondary p-8 md:p-10">
+            <div className="bg-background border border-border/70 p-8 md:p-10">
               <h2 className="heading-md text-foreground mb-6">Stuur een bericht</h2>
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
@@ -91,7 +91,7 @@ const Contact = () => {
                     required
                     value={formData.naam}
                     onChange={(e) => setFormData({ ...formData, naam: e.target.value })}
-                    className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm font-body focus:outline-none focus:ring-1 focus:ring-ring"
+                    className="w-full px-4 h-11 bg-secondary/40 border border-border text-foreground text-sm font-body focus:outline-none focus:ring-1 focus:ring-ring"
                   />
                 </div>
                 <div>
@@ -103,7 +103,7 @@ const Contact = () => {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm font-body focus:outline-none focus:ring-1 focus:ring-ring"
+                    className="w-full px-4 h-11 bg-secondary/40 border border-border text-foreground text-sm font-body focus:outline-none focus:ring-1 focus:ring-ring"
                   />
                 </div>
                 <div>
@@ -114,7 +114,7 @@ const Contact = () => {
                     type="tel"
                     value={formData.telefoon}
                     onChange={(e) => setFormData({ ...formData, telefoon: e.target.value })}
-                    className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm font-body focus:outline-none focus:ring-1 focus:ring-ring"
+                    className="w-full px-4 h-11 bg-secondary/40 border border-border text-foreground text-sm font-body focus:outline-none focus:ring-1 focus:ring-ring"
                   />
                 </div>
                 <div>
@@ -126,12 +126,12 @@ const Contact = () => {
                     rows={5}
                     value={formData.bericht}
                     onChange={(e) => setFormData({ ...formData, bericht: e.target.value })}
-                    className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm font-body focus:outline-none focus:ring-1 focus:ring-ring resize-none"
+                    className="w-full px-4 py-3 bg-secondary/40 border border-border text-foreground text-sm font-body focus:outline-none focus:ring-1 focus:ring-ring resize-none"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full px-8 py-4 bg-primary text-primary-foreground font-body font-medium text-sm tracking-wide hover:opacity-90 transition-opacity"
+                  className="w-full px-8 h-12 bg-primary text-primary-foreground text-xs font-semibold tracking-[0.14em] uppercase hover:opacity-90 transition-opacity"
                 >
                   Verstuur bericht
                 </button>

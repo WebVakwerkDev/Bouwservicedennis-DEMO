@@ -5,43 +5,43 @@ const services = [
   {
     icon: Home,
     title: "Verbouwing",
-    description: "Complete verbouwingen van woningen en bedrijfspanden, van ontwerp tot oplevering.",
+    description: "Van kleine aanpassingen tot complete verbouwingen, met een strak en duurzaam eindresultaat.",
   },
   {
     icon: Wrench,
     title: "Renovatie",
-    description: "Uw woning weer als nieuw. Badkamer, keuken of volledige renovatie.",
+    description: "Badkamer, keuken of volledige woningrenovatie met oog voor afwerking en detail.",
   },
   {
     icon: TreePine,
     title: "Onderhoud",
-    description: "Periodiek en preventief onderhoud om uw pand in topconditie te houden.",
+    description: "Preventief en planmatig onderhoud zodat uw pand veilig en representatief blijft.",
   },
   {
     icon: Hammer,
     title: "Timmerwerk",
-    description: "Op maat gemaakt timmerwerk met oog voor detail en kwaliteit.",
+    description: "Maatwerk timmerwerk voor kozijnen, afbouw en slimme oplossingen in huis of bedrijf.",
   },
 ];
 
 const ServicesPreview = () => {
   return (
-    <section className="section-padding bg-secondary">
+    <section className="section-padding bg-secondary/70">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-muted-foreground text-sm font-body font-medium tracking-widest uppercase mb-4">
-            Wat wij doen
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <p className="eyebrow mb-4">
+            Diensten
           </p>
-          <h2 className="heading-lg text-foreground">Onze diensten</h2>
+          <h2 className="heading-lg text-foreground">Praktisch, vakkundig en betrouwbaar</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((service) => (
             <div
               key={service.title}
-              className="bg-background p-8 group hover:shadow-lg transition-shadow duration-300"
+              className="bg-background border border-border/70 p-8"
             >
-              <service.icon className="w-8 h-8 text-accent mb-6" strokeWidth={1.5} />
+              <service.icon className="w-8 h-8 text-accent mb-6" strokeWidth={1.8} />
               <h3 className="heading-md text-foreground mb-3">{service.title}</h3>
               <p className="body-md text-muted-foreground">{service.description}</p>
             </div>
@@ -51,7 +51,7 @@ const ServicesPreview = () => {
         <div className="text-center mt-12">
           <Link
             to="/diensten"
-            className="inline-flex items-center text-sm font-body font-medium text-foreground tracking-wide hover:text-accent transition-colors"
+            className="inline-flex items-center text-sm font-semibold text-foreground tracking-wide hover:text-accent transition-colors"
           >
             Meer over onze diensten →
           </Link>
