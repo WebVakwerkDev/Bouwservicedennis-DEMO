@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -12,23 +12,28 @@ const navItems = [
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
 
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-20">
-        <Link to="/" className="flex items-center gap-3 leading-none text-foreground">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background/95 backdrop-blur-xl border-b border-border/80 ${
+        isScrolled ? "shadow-sm" : ""
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-[4.5rem]">
+        <Link to="/" className="flex items-center gap-3 leading-none group">
           <img
-            src="/favicon-bsd-32.png"
+            src="/logo-bsd.png"
             alt="Logo Bouwservice Dennis"
-            className="h-9 w-9 rounded-sm border border-border/70 bg-background p-1"
-            width={36}
-            height={36}
+            className="h-16 w-auto transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="flex flex-col">
-            <span className="font-heading text-[1.05rem] font-semibold tracking-tight">Bouwservice Dennis</span>
-            <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-muted-foreground mt-2">Veghel</span>
-          </span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
@@ -36,9 +41,9 @@ const Navbar = () => {
             <Link
               key={item.path}
               to={item.path}
-              className={`text-sm font-semibold tracking-wide transition-colors hover:text-foreground ${
+              className={`text-sm font-semibold tracking-wide transition-colors hover:text-accent relative ${
                 location.pathname === item.path
-                  ? "text-foreground"
+                  ? "text-foreground after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-accent"
                   : "text-muted-foreground"
               }`}
             >
@@ -46,11 +51,19 @@ const Navbar = () => {
             </Link>
           ))}
 
+          <a
+            href="tel:0611358303"
+            className="hidden lg:inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <Phone size={14} />
+            06 1135 8303
+          </a>
+
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center h-10 px-5 bg-primary text-primary-foreground text-xs font-semibold tracking-[0.12em] uppercase hover:opacity-90 transition-opacity"
+            className="inline-flex items-center justify-center h-10 px-6 bg-accent text-accent-foreground text-xs font-semibold tracking-[0.12em] uppercase hover:bg-accent/90 transition-all duration-300 hover:shadow-lg hover:shadow-accent/25"
           >
-            Contact opnemen
+            Gratis advies
           </Link>
         </div>
 
@@ -63,33 +76,42 @@ const Navbar = () => {
         </button>
       </div>
 
-      {isOpen && (
-        <div className="md:hidden bg-background border-b border-border/80">
-          <div className="px-6 py-6 flex flex-col gap-4">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={() => setIsOpen(false)}
-                className={`text-base font-medium transition-colors ${
-                  location.pathname === item.path
-                    ? "text-foreground"
-                    : "text-muted-foreground"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+      <div
+        className={`md:hidden bg-background/98 backdrop-blur-xl border-b border-border/80 overflow-hidden transition-all duration-300 ${
+          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="px-6 py-6 flex flex-col gap-4">
+          {navItems.map((item) => (
             <Link
-              to="/contact"
+              key={item.path}
+              to={item.path}
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center justify-center h-11 bg-primary text-primary-foreground text-xs font-semibold tracking-[0.12em] uppercase mt-2"
+              className={`text-base font-medium transition-colors ${
+                location.pathname === item.path
+                  ? "text-accent"
+                  : "text-muted-foreground"
+              }`}
             >
-              Contact opnemen
+              {item.label}
             </Link>
-          </div>
+          ))}
+          <a
+            href="tel:0611358303"
+            className="flex items-center gap-2 text-sm text-muted-foreground"
+          >
+            <Phone size={14} />
+            06 1135 8303
+          </a>
+          <Link
+            to="/contact"
+            onClick={() => setIsOpen(false)}
+            className="inline-flex items-center justify-center h-11 bg-accent text-accent-foreground text-xs font-semibold tracking-[0.12em] uppercase mt-2"
+          >
+            Gratis advies
+          </Link>
         </div>
-      )}
+      </div>
     </nav>
   );
 };

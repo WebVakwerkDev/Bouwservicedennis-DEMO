@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const Contact = () => {
   const { toast } = useToast();
+  const { ref, isVisible } = useScrollAnimation();
   const [formData, setFormData] = useState({
     naam: "",
     email: "",
@@ -23,17 +25,15 @@ const Contact = () => {
   return (
     <main className="pt-20">
       <section className="section-padding">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto" ref={ref}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <div>
-              <p className="eyebrow mb-4">
-                Contact
-              </p>
+            <div className={isVisible ? "animate-fade-in-left" : "opacity-0"}>
+              <p className="eyebrow mb-4">Contact</p>
               <h1 className="heading-xl text-foreground mb-6">
-                Direct contact met Bouwservice Dennis
+                Heb je een bouwvraag?
               </h1>
               <p className="body-lg text-muted-foreground mb-10">
-                Heeft u een bouwvraag of wilt u een vrijblijvende offerte? Bel, mail of stuur een kort bericht.
+                Heb je een bouwvraag en wil je dat wij iets kunnen betekenen? Schroom niet om te contacteren.
               </p>
 
               <div className="space-y-6">
@@ -73,13 +73,18 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground font-body">Locatie</p>
-                    <p className="body-md text-foreground font-medium">Veghel, Noord-Brabant</p>
+                    <p className="body-md text-foreground font-medium">Litserstraat 80, Den Dungen</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="bg-background border border-border/70 p-8 md:p-10">
+            <div
+              className={`bg-background border border-border/70 p-8 md:p-10 ${
+                isVisible ? "animate-fade-in-right" : "opacity-0"
+              }`}
+              style={{ animationDelay: "0.15s" }}
+            >
               <h2 className="heading-md text-foreground mb-6">Stuur een bericht</h2>
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
@@ -131,7 +136,7 @@ const Contact = () => {
                 </div>
                 <button
                   type="submit"
-                  className="w-full px-8 h-12 bg-primary text-primary-foreground text-xs font-semibold tracking-[0.14em] uppercase hover:opacity-90 transition-opacity"
+                  className="w-full px-8 h-12 bg-accent text-accent-foreground text-xs font-semibold tracking-[0.14em] uppercase hover:bg-accent/90 transition-all duration-300 hover:shadow-lg hover:shadow-accent/25"
                 >
                   Verstuur bericht
                 </button>

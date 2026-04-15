@@ -7,11 +7,13 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-10 md:py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div>
-            <h3 className="font-heading text-xl font-semibold mb-4 tracking-tight">
-              Bouwservice Dennis
-            </h3>
-            <p className="text-primary-foreground/70 body-md max-w-xs">
-              Professioneel bouwbedrijf in Veghel voor verbouwing, renovatie, onderhoud en timmerwerk.
+            <img
+              src="/logo-bsd.png"
+              alt="Bouwservice Dennis logo"
+              className="h-16 w-auto mb-4 brightness-0 invert opacity-90"
+            />
+            <p className="text-primary-foreground/60 text-sm max-w-xs italic">
+              Bouw jij samen met Dennis?
             </p>
           </div>
 
@@ -55,7 +57,7 @@ const Footer = () => {
               </a>
               <div className="flex items-center gap-3 text-primary-foreground/70 text-sm">
                 <MapPin size={16} />
-                Veghel, Noord-Brabant
+                Litserstraat 80, Den Dungen
               </div>
             </div>
           </div>
@@ -63,7 +65,7 @@ const Footer = () => {
 
         <div className="border-t border-primary-foreground/10 mt-10 pt-6 text-center">
           <p className="text-primary-foreground/50 text-sm">
-            © {new Date().getFullYear()} Bouwservice Dennis. Alle rechten voorbehouden.
+            &copy; {new Date().getFullYear()} Bouwservice Dennis. Alle rechten voorbehouden.
           </p>
         </div>
       </div>

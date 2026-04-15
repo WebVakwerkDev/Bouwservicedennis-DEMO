@@ -51,6 +51,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   * {
     @apply border-border;
   }
@@ -83,7 +87,7 @@
   }
 
   .eyebrow {
-    @apply text-[11px] font-semibold tracking-[0.22em] uppercase text-muted-foreground;
+    @apply text-[11px] font-semibold tracking-[0.22em] uppercase text-accent;
   }
 
   .heading-xl {

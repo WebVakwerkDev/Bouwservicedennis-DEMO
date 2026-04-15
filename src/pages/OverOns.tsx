@@ -1,61 +1,78 @@
-import project4 from "@/assets/project-4.jpg";
+import teamBouw from "@/assets/team-bouw.jpg";
 import { Check } from "lucide-react";
 import CTASection from "@/components/CTASection";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const qualities = [
-  "Heldere communicatie en planning",
-  "Vakmanschap met oog voor detail",
-  "Eerlijke adviezen en haalbare oplossingen",
-  "Netjes werken op locatie",
-  "Flexibel in kleine en grote projecten",
-  "Betrouwbaar netwerk van vakmensen",
+  "Dennis denkt goed met je mee",
+  "Denkt mee in elk budget",
+  "Zegt eerlijk wat wel en niet kan",
+  "Bespreekt de mogelijkheden",
+  "Werkt netjes en geordend",
+  "Werkt met fijne kundige onderaannemers",
+  "Neemt de tijd",
 ];
 
 const OverOns = () => {
+  const { ref: qualitiesRef, isVisible: qualitiesVisible } = useScrollAnimation();
+
   return (
     <main className="pt-20">
       <section className="section-padding">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <div>
-              <p className="eyebrow mb-4">
-                Over ons
-              </p>
+              <p className="eyebrow mb-4">Wie is Dennis?</p>
               <h1 className="heading-xl text-foreground mb-8">
-                Bouwservice Dennis
+                Waar is alles begonnen
               </h1>
               <div className="space-y-6">
                 <p className="body-lg text-muted-foreground">
-                  Bouwservice Dennis is een persoonlijk bouwbedrijf uit Veghel met jaren praktijkervaring in renovatie en verbouwing.
+                  Dennis heeft de opleiding MBO bouwkunde afgerond. Daarna een aantal fijne jaren gehad bij een baas in Sint-Michielsgestel. Toen kwam het ondernemen op zijn pad en is dit met beide handen aan gaan pakken!
                 </p>
                 <p className="body-md text-muted-foreground">
-                  We combineren vakmanschap met duidelijke afspraken, zodat u precies weet waar u aan toe bent tijdens het hele traject.
+                  De afwisseling in de bouw vindt Dennis het allerleukste en gaat een uitdaging graag aan. Zo leuk om te zien hoe een huis opknapt als Dennis is geweest.
                 </p>
                 <p className="body-md text-muted-foreground">
-                  Of het nu gaat om timmerwerk, onderhoud of een complete verbouwing: wij leveren betrouwbaar werk dat past bij uw wensen en budget.
+                  Dennis Visser is de eigenaar van Bouwservice Dennis. Aannemer in hart en nieren. Mensen weten hem altijd te vinden. Of het voor timmerwerken is, een verbouwing, nieuwbouw, een aanbouw, een badkamer of het begeleiden van de bouw samen met jou, alles is mogelijk. We denken graag met je mee!
+                </p>
+                <p className="body-md text-muted-foreground">
+                  We hebben veel werken in Den Dungen maar ook in de dorpen eromheen zoals Berlicum, Middelrode, Rosmalen, Den Bosch, Vught.
                 </p>
               </div>
             </div>
 
             <div className="aspect-[4/3] overflow-hidden border border-border/70">
               <img
-                src={project4}
-                alt="Bouwservice Dennis in uitvoering"
+                src={teamBouw}
+                alt="Bouwservice Dennis aan het werk met blauwdruk"
                 className="w-full h-full object-cover"
                 loading="lazy"
-                width={800}
-                height={600}
+                width={1024}
+                height={512}
               />
             </div>
           </div>
 
-          <div className="mt-20 bg-secondary/70 border border-border/70 p-10 md:p-16">
+          <div
+            ref={qualitiesRef}
+            className="mt-20 bg-secondary/70 border border-border/70 p-10 md:p-16"
+          >
             <h2 className="heading-lg text-foreground mb-8">
               Waarom Bouwservice Dennis?
             </h2>
+            <p className="body-lg text-muted-foreground mb-8">
+              Het fijne aan een bouwservice is dat je de regie zelf in handen kan houden maar dat Dennis helpt waar kan. Ook is het mogelijk dat je juist Dennis alles laat regelen. Wij vinden samenwerken in alle opzichten belangrijk. Samenwerken met jouw als klant en precies zoals jouw wens is.
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {qualities.map((q) => (
-                <div key={q} className="flex items-center gap-3">
+              {qualities.map((q, i) => (
+                <div
+                  key={q}
+                  className={`flex items-center gap-3 ${
+                    qualitiesVisible ? "animate-fade-in-up" : "opacity-0"
+                  }`}
+                  style={{ animationDelay: qualitiesVisible ? `${i * 0.08}s` : "0s" }}
+                >
                   <Check className="w-5 h-5 text-accent flex-shrink-0" />
                   <span className="body-md text-foreground">{q}</span>
                 </div>
